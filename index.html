@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <main class="converter-app" aria-labelledby="app-title">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Temperature utility</p>
+          <h1 id="app-title">Temperature Converter</h1>
+          <p class="subtitle">Convert Celsius, Fahrenheit, and Kelvin with instant feedback and a clean mobile-style interface.</p>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle__text">Dark mode</span>
+        </button>
+      </section>
+
+      <section class="converter-card" aria-label="Temperature conversion form">
+        <form id="converterForm" class="converter-form" novalidate>
+          <div class="field-group">
+            <label for="temperatureInput">Degrees</label>
+            <input
+              id="temperatureInput"
+              name="temperature"
+              type="number"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Enter temperature"
+              aria-describedby="inputHelp errorMessage"
+            />
+            <p id="inputHelp" class="field-hint">Positive numbers and decimals only.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="typeSelect">Type</label>
+            <select id="typeSelect" name="type" aria-describedby="typeHelp">
+              <option value="celsius">Celsius</option>
+              <option value="fahrenheit">Fahrenheit</option>
+              <option value="kelvin">Kelvin</option>
+            </select>
+            <p id="typeHelp" class="field-hint">Choose the unit of the entered value.</p>
+          </div>
+
+          <label class="toggle-row" for="liveConvert">
+            <input id="liveConvert" type="checkbox" />
+            <span>Real-time conversion</span>
+          </label>
+
+          <div class="button-row">
+            <button id="convertBtn" class="primary-btn" type="submit">Convert</button>
+            <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+          </div>
+
+          <p id="errorMessage" class="error-message" role="alert" aria-live="assertive"></p>
+        </form>
+      </section>
+
+      <section class="result-card" id="resultCard" aria-live="polite" aria-label="Conversion results">
+        <div class="result-card__header">
+          <h2>Result</h2>
+          <button id="copyBtn" class="copy-btn" type="button" disabled>Copy result</button>
+        </div>
+
+        <div id="resultContent" class="result-content empty-state">
+          <p>Enter a temperature and convert to see the result here.</p>
+        </div>
+      </section>
+
+      <section class="history-card" aria-labelledby="history-title">
+        <div class="section-header">
+          <h2 id="history-title">Conversion History</h2>
+          <p>Last 5 conversions</p>
+        </div>
+        <ul id="historyList" class="history-list" aria-live="polite"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
